@@ -30,10 +30,10 @@
     "@fluixi-ui/layout": "^0.1.0-alpha.15",
     "@fluixi-ui/primitives": "^0.2.0-alpha.11",
     "@fluixi-ui/theme": "^0.1.0-alpha.15",
-    "@fluixi/core": "^1.0.0-alpha.108",
-    "@fluixi/dom": "^1.0.0-alpha.108",
-    "@fluixi/jsx": "^1.0.0-alpha.108",
-    "@fluixi/reactive": "^1.0.0-alpha.108"
+    "@fluixi/core": "^1.0.0-alpha.109",
+    "@fluixi/dom": "^1.0.0-alpha.109",
+    "@fluixi/jsx": "^1.0.0-alpha.109",
+    "@fluixi/reactive": "^1.0.0-alpha.109"
   },
   "devDependencies": {
     "@buntubi/sdk": "workspace:*",
@@ -44,10 +44,10 @@
     "@fluixi-ui/layout": "^0.1.0-alpha.15",
     "@fluixi-ui/primitives": "^0.2.0-alpha.11",
     "@fluixi-ui/theme": "^0.1.0-alpha.15",
-    "@fluixi/core": "^1.0.0-alpha.108",
-    "@fluixi/dom": "^1.0.0-alpha.108",
-    "@fluixi/jsx": "^1.0.0-alpha.108",
-    "@fluixi/reactive": "^1.0.0-alpha.108",
+    "@fluixi/core": "^1.0.0-alpha.109",
+    "@fluixi/dom": "^1.0.0-alpha.109",
+    "@fluixi/jsx": "^1.0.0-alpha.109",
+    "@fluixi/reactive": "^1.0.0-alpha.109",
     "typescript": "^7.0.2"
   }
 }

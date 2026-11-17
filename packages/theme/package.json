@@ -26,7 +26,7 @@
     "@fluixi-ui/skin-paper": "^0.1.0-alpha.3",
     "@fluixi-ui/skin-soft": "^0.1.0-alpha.11",
     "@fluixi-ui/theme": "^0.1.0-alpha.15",
-    "@fluixi/core": "^1.0.0-alpha.108"
+    "@fluixi/core": "^1.0.0-alpha.109"
   },
   "devDependencies": {
     "@fluixi-ui/skin-glass": "^0.1.0-alpha.4",
@@ -34,7 +34,7 @@
     "@fluixi-ui/skin-paper": "^0.1.0-alpha.3",
     "@fluixi-ui/skin-soft": "^0.1.0-alpha.11",
     "@fluixi-ui/theme": "^0.1.0-alpha.15",
-    "@fluixi/core": "^1.0.0-alpha.108",
+    "@fluixi/core": "^1.0.0-alpha.109",
     "typescript": "^7.0.2"
   }
 }
