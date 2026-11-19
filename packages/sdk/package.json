@@ -152,8 +152,8 @@
     "zod": "^4.6.5"
   },
   "devDependencies": {
-    "@fluixi/di": "^1.0.0-alpha.109",
-    "@fluixi/vite-plugin": "^1.0.0-alpha.109",
+    "@fluixi/di": "^1.0.0-alpha.110",
+    "@fluixi/vite-plugin": "^1.0.0-alpha.110",
     "@types/node": "^22.0.0",
     "typescript": "^7.0.2",
     "vite": "^8.3.2",
