@@ -219,8 +219,18 @@ def checked_time_zone(zone: str | None) -> str | None:
 
 
 def create_organization(
-    user: User, name: str, description: str, support_email: str | None, time_zone: str | None = None
+    user: User,
+    name: str,
+    description: str,
+    support_email: str | None,
+    time_zone: str | None = None,
+    app: uuid.UUID | None = None,
 ) -> Organization:
+    """
+    A new organization owned by `user`. `app`, the client whose token asked for it, is linked
+    before the creation event is written, so it hears of it: its count of the organization's
+    events starts at that one rather than at the next.
+    """
     owned = db().scalar(
         select(func.count())
         .select_from(OrganizationMember)
@@ -237,6 +247,8 @@ def create_organization(
     organization.members.append(OrganizationMember(user_id=user.id, role="owner"))
     db().add(organization)
     db().flush()
+    if app is not None:
+        webhooks.link(app, organization.id)
     webhooks.organization_changed(
         organization, Event.ORGANIZATION_CREATED, owner=webhooks.member_data(organization.members[0])
     )

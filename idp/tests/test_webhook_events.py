@@ -176,6 +176,27 @@ def test_an_organization_bound_token_links_the_app(
         assert [(str(link.organization_id)) for link in links] == [org]
 
 
+def test_the_app_that_creates_an_organization_hears_of_its_creation(
+    app: Flask, browser: Any, outbox: list[mail.Message]
+) -> None:
+    from test_organization_tokens import tokens_for
+
+    scope = "openid organizations:read organizations:manage"
+    add_client(app, scope=scope, first_party=True, webhook_url="https://spa.example/hooks")
+    add_client(app, client_id="other", first_party=True, webhook_url="https://other.example/hooks")
+    csrf = sign_up(browser, outbox)
+    token = tokens_for(browser, csrf, scope=scope)["access_token"]
+    reply = browser.post(
+        "/v1/organizations", json={"name": "ACME"}, headers={"Authorization": f"Bearer {token}"}
+    )
+    assert reply.status_code == 201
+    with app.app_context():
+        created = event_of(uuid.UUID(reply.get_json()["organization"]["id"]))
+        assert (created.type, created.sequence) == ("organization.created", 1)
+        queued = db().scalars(select(WebhookDelivery).where(WebhookDelivery.event_id == created.id))
+        assert [d.client.client_id for d in queued] == ["spa"]
+
+
 def _deliveries_after_update(app: Flask, organization_id: str) -> list[str]:
     """The apps queued for the next change of the organization."""
     with app.app_context():

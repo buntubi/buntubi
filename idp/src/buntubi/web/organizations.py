@@ -141,7 +141,10 @@ def create_organization(me: User) -> tuple[Response, int]:
     if _bound() is not None:
         raise p.PlatformError("organization_bound", 403)
     data = parse(OrganizationIn)
-    organization = p.create_organization(me, data.name, data.description, data.support_email, data.time_zone)
+    app = db().scalar(select(Client.id).where(Client.client_id == current_token.claims.client_id))
+    organization = p.create_organization(
+        me, data.name, data.description, data.support_email, data.time_zone, app=app
+    )
     audit.record("organizations.created", user=me, organization=str(organization.id))
     db().commit()
     return jsonify(organization=organization_json(organization.members[0])), 201
