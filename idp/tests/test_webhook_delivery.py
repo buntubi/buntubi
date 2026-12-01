@@ -7,6 +7,7 @@ event, a redirect is not followed, and an app that lost its address or was disab
 import hashlib
 import hmac
 import json
+import time
 from datetime import timedelta
 
 import pytest
@@ -14,6 +15,7 @@ import urllib3
 from flask import Flask
 from sqlalchemy import select
 
+from buntubi.config import get_settings
 from buntubi.db import db, utcnow
 from buntubi.models import Client, User, WebhookDelivery
 from buntubi.security import crypto
@@ -208,3 +210,36 @@ def test_a_deleted_organization_reaches_the_apps_that_heard_of_it(
         assert webhooks.deliver_due() == 1
         assert [json.loads(call["data"])["type"] for call in endpoint.calls] == ["organization.deleted"]
         assert delivery().status == "delivered"
+
+
+def test_a_recorded_event_wakes_the_waiting_worker_at_once(
+    app: Flask, endpoint: Endpoint, outbox: list[mail.Message]
+) -> None:
+    with app.app_context():
+        secret = crypto.seal(SECRET)
+        waiter = webhooks.Waiter(get_settings().database_url)
+    add_client(
+        app,
+        client_id="product",
+        first_party=True,
+        webhook_url="https://product.example/hooks",
+        webhook_secret=secret,
+    )
+    sign_up(app.test_client(), outbox)
+    try:
+        # A first wait opens the listening connection; nothing is recorded yet, so it runs out.
+        waiter(0.01)
+        with app.app_context():
+            user = db().scalar(select(User).where(User.email == "awa@example.test"))
+            product = db().scalar(select(Client).where(Client.client_id == "product"))
+            assert user is not None and product is not None
+            organization = p.create_organization(user, "ACME", "", None)
+            webhooks.link(product.id, organization.id)
+            db().commit()
+            p.delete_organization(organization.members[0])
+            db().commit()
+        started = time.monotonic()
+        waiter(5)
+        assert time.monotonic() - started < 1
+    finally:
+        waiter.close()

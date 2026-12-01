@@ -18,8 +18,9 @@ from typing import Any, Required, TypedDict
 from urllib.parse import urlsplit
 
 import certifi
+import psycopg
 import urllib3
-from sqlalchemy import ColumnElement, and_, or_, select
+from sqlalchemy import ColumnElement, and_, or_, select, text
 from sqlalchemy.dialects.postgresql import insert
 
 from buntubi.config import get_settings
@@ -194,8 +195,16 @@ def _still_hears(client_id: uuid.UUID, event: WebhookEvent) -> bool:
     return event.type == Event.ORGANIZATION_DELETED.value or listens(client_id, event.organization_id)
 
 
+#: The Postgres channel a recorded event is announced on, so the delivery worker sends it at once.
+WAKE_CHANNEL = "buntubi_webhooks"
+
+
 def emit(organization_id: uuid.UUID, type: Event, data: dict[str, Any]) -> WebhookEvent:
-    """Records an event of the organization, with a delivery for each app that hears of it."""
+    """
+    Records an event of the organization, with a delivery for each app that hears of it, and wakes
+    the delivery worker: Postgres sends the notification on commit only, so a rolled back change
+    wakes nothing.
+    """
     db().flush()
     event = WebhookEvent(
         id=uuid.uuid4(),
@@ -205,10 +214,43 @@ def emit(organization_id: uuid.UUID, type: Event, data: dict[str, Any]) -> Webho
         data=data,
     )
     db().add(event)
-    for client_id in _listeners(organization_id):
+    listeners = _listeners(organization_id)
+    for client_id in listeners:
         db().add(WebhookDelivery(event_id=event.id, client_id=client_id))
     db().flush()
+    if listeners:
+        db().execute(text("select pg_notify(:channel, '')"), {"channel": WAKE_CHANNEL})
     return event
+
+
+class Waiter:
+    """
+    How the delivery worker waits between passes: until an event is recorded or `seconds` pass,
+    on a connection of its own listening on `WAKE_CHANNEL`. Sleeps instead while it cannot listen,
+    and tries to listen again at the next wait.
+    """
+
+    def __init__(self, database_url: str) -> None:
+        # SQLAlchemy's address names the driver; psycopg takes the plain one.
+        self.url = database_url.replace("postgresql+psycopg://", "postgresql://", 1)
+        self.connection: psycopg.Connection[Any] | None = None
+
+    def __call__(self, seconds: float) -> None:
+        try:
+            if self.connection is None or self.connection.closed:
+                self.connection = psycopg.connect(self.url, autocommit=True)
+                self.connection.execute(f"LISTEN {WAKE_CHANNEL}")
+            for _ in self.connection.notifies(timeout=seconds, stop_after=1):
+                pass
+        except psycopg.Error as error:
+            log.warning("webhooks: cannot listen for new events (%s), waiting %ss", error, seconds)
+            self.close()
+            time.sleep(seconds)
+
+    def close(self) -> None:
+        if self.connection is not None:
+            self.connection.close()
+            self.connection = None
 
 
 def link(client_id: uuid.UUID, organization_id: uuid.UUID) -> None:

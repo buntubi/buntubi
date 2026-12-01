@@ -225,18 +225,24 @@ def register(app: Flask) -> None:
     @click.option("--once", is_flag=True, help="One pass over what is due, then stop.")
     @click.option("--interval", default=5.0, show_default=True, help="Seconds between passes.")
     def webhooks_deliver(once: bool, interval: float) -> None:
-        """Sends the events that are due, and keeps doing so: run it as its own process."""
-        import time
-
+        """
+        Sends the events that are due, and keeps doing so: run it as its own process. Between passes
+        it waits for the next recorded event, `interval` at most, so an event goes out at once.
+        """
+        from buntubi.config import get_settings
         from buntubi.services import webhooks
 
-        while True:
-            sent = webhooks.deliver_due()
-            if once:
-                click.echo(f"{sent} sent")
-                return
-            if not sent:
-                time.sleep(interval)
+        wait = webhooks.Waiter(get_settings().database_url)
+        try:
+            while True:
+                sent = webhooks.deliver_due()
+                if once:
+                    click.echo(f"{sent} sent")
+                    return
+                if not sent:
+                    wait(interval)
+        finally:
+            wait.close()
 
     @webhooks_group.command("redeliver")
     @click.argument("delivery_id")
