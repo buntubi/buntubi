@@ -401,5 +401,9 @@
     "@fluixi/reactive": "^1.0.0-alpha.115",
     "@fluixi/web-components": "^1.0.0-alpha.115",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@utilsbi/text": "^0.1.0-alpha.0",
+    "@utilsbi/time": "^0.1.0-alpha.0"
   }
 }

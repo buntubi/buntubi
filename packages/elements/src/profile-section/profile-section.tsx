@@ -8,7 +8,7 @@ import { signal } from '@fluixi/reactive/signal';
 import { inject } from '@fluixi/di';
 import { Account } from '@buntubi/sdk/account';
 import { nameSchema, type NameInput } from '@buntubi/sdk/schemas/account';
-import { initials } from '../initials.js';
+import { initials } from '@utilsbi/text';
 import { messageReader, type Messages } from '../messages.js';
 import { fieldValidator, type FormSchema } from '../validators.js';
 import { useView } from '../view.js';
@@ -71,7 +71,7 @@ export class IdpProfileSection extends typedElement(props) {
     const logic: ProfileSectionLogic = {
       labels,
       picture: () => this.picture,
-      initials: () => initials(`${this.givenName} ${this.familyName}`.trim() || this.email),
+      initials: () => (initials(`${this.givenName} ${this.familyName}`.trim() || this.email) || '?'),
       name: () => `${this.givenName} ${this.familyName}`.trim(),
       editing,
       setEditing: (on) => {

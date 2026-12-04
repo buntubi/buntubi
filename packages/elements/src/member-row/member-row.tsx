@@ -2,7 +2,7 @@
 import { defineCustomElement, prop, typedElement, type ElementAttributes } from '@fluixi/web-components';
 import { signal } from '@fluixi/reactive/signal';
 import { teamLabels, type MemberRow, type TeamLabels } from '../team/logic.js';
-import { initials } from '../initials.js';
+import { initials } from '@utilsbi/text';
 import { useView } from '../view.js';
 import type { MemberRowEvents, MemberRowLogic } from './logic.js';
 import { MemberRowView } from './view.js';
@@ -23,7 +23,7 @@ export class IdpMemberRow extends typedElement(props) {
     const logic: MemberRowLogic = {
       labels: () => this.labels,
       member: () => this.member,
-      initials: () => initials(this.member?.name || this.member?.email),
+      initials: () => (initials(this.member?.name || this.member?.email) || '?'),
       canManage: () => this.canManage && !this.member?.self,
       busy: () => this.busy,
       changeRole: (position) => this.emit('role', { position }),

@@ -1,7 +1,7 @@
 /** The default look of idp-organization-select: the account list's rows, one per organization. */
 import { For } from '@fluixi/core';
 import { Button } from '@fluixi-ui/button';
-import { initials } from '../shared/initials.js';
+import { initials } from '@utilsbi/text';
 import { TONES } from '../account-select/account-select.js';
 import { viewToken } from '@buntubi/sdk/view';
 import type { OrganizationSelectLogic } from './organization-select.js';

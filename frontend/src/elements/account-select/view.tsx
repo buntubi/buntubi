@@ -1,7 +1,7 @@
 /** The default look of idp-account-select. */
 import { For, Show } from '@fluixi/core';
 import { Button } from '@fluixi-ui/button';
-import { initials } from '../shared/initials.js';
+import { initials } from '@utilsbi/text';
 import { TONES } from './account-select.js';
 import { viewToken } from '@buntubi/sdk/view';
 import type { AccountSelectLogic } from './account-select.js';

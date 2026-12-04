@@ -2,6 +2,7 @@
  * A new Buntubi project, as files: every path it starts with and its contents. Nothing here
  * touches the disk, so a project can be checked before it is written.
  */
+import { isSlug } from '@utilsbi/text';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,7 +29,6 @@ export type Files = Map<string, string>;
 /** Where the templates ship, for a product generating an embedded project. */
 export const TEMPLATES = fileURLToPath(new URL('../templates', import.meta.url));
 
-export const SLUG = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
 
 /** Template files are stored with a leading underscore where npm would drop a dotfile. */
 const DOTFILE = /(^|\/)_(gitignore)$/;
@@ -54,7 +54,7 @@ export interface Host {
 }
 
 export function generate(choices: Choices, version: string, templates: string, secret: () => string, host?: Host): Files {
-  if (!SLUG.test(choices.slug)) throw new Error(`"${choices.slug}" must be lowercase letters, digits and hyphens, starting with a letter`);
+  if (!isSlug(choices.slug)) throw new Error(`"${choices.slug}" must be lowercase letters, digits and hyphens, starting with a letter`);
   // The provider refuses to start on a public address with email that only goes to its log.
   if (!choices.address.local && choices.email.through === 'log') throw new Error('a public address needs email that leaves the machine: choose resend');
   const at = addressesOf(choices);

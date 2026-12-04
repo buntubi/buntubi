@@ -3,7 +3,7 @@ import { For, Show } from '@fluixi/core';
 import { Alert } from '@fluixi-ui/alert';
 import { Button } from '@fluixi-ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@fluixi-ui/avatar';
-import { initials } from '../shared/initials.js';
+import { initials } from '@utilsbi/text';
 import { viewToken } from '@buntubi/sdk/view';
 import type { ConsentLogic } from './consent.js';
 

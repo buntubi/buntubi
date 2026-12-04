@@ -8,7 +8,7 @@ import { suspendSchema, type SuspendInput } from '@buntubi/sdk/schemas/organizat
 import { messageReader, type Messages } from '../messages.js';
 import { fieldValidator, type FormSchema } from '../validators.js';
 import type { AdminOrganization } from '@buntubi/sdk/types';
-import { initials } from '../initials.js';
+import { initials } from '@utilsbi/text';
 import { useView } from '../view.js';
 import { organizationRowLabels, type OrganizationRowLabels, type OrganizationRowLogic, type SuspendForm } from './logic.js';
 import { OrganizationRowView } from './view.js';
@@ -52,7 +52,7 @@ export class IdpOrganizationRow extends typedElement(props) {
       labels,
       organization: () => this.organization,
       appsHref: () => this.appsHref.replace('{name}', encodeURIComponent(this.organization?.name ?? '')),
-      initials: () => initials(this.organization?.name),
+      initials: () => (initials(this.organization?.name) || '?'),
       suspending,
       openSuspend: (open) => {
         suspending.set(open);

@@ -3,7 +3,7 @@ import { defineCustomElement, prop, typedElement, type ElementAttributes } from 
 import { signal } from '@fluixi/reactive/signal';
 import { inject } from '@fluixi/di';
 import { Account, type BrowserAccount } from '@buntubi/sdk/account';
-import { initials } from '../initials.js';
+import { initials } from '@utilsbi/text';
 import { useView } from '../view.js';
 import {
   accountSwitcherLabels,
@@ -41,7 +41,7 @@ export class IdpAccountSwitcher extends typedElement(props) {
       labels,
       accounts: () => this.accounts,
       current: () => this.accounts.find((entry) => entry.current) ?? null,
-      initials: (entry) => initials(entry.name || entry.email),
+      initials: (entry) => (initials(entry.name || entry.email) || '?'),
       addHref: () => this.addHref,
       switchTo: (id) => run(id, () => account.switchTo(id)),
       signOut: (id) => run(`out:${id}`, () => account.signOut(id)),

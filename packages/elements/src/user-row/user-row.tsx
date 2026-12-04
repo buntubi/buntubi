@@ -5,7 +5,7 @@ import { inject } from '@fluixi/di';
 import { Admin } from '@buntubi/sdk/admin';
 import type { AdminUser } from '@buntubi/sdk/types';
 import { shortDate } from '../dates.js';
-import { initials } from '../initials.js';
+import { initials } from '@utilsbi/text';
 import { useView } from '../view.js';
 import { userRowLabels, type UserRowLabels, type UserRowLogic } from './logic.js';
 import { UserRowView } from './view.js';
@@ -52,7 +52,7 @@ export class IdpUserRow extends typedElement(props) {
       },
       initials: () => {
         const u = this.user;
-        return initials(u ? `${u.given_name} ${u.family_name}`.trim() || u.email : '');
+        return (initials(u ? `${u.given_name} ${u.family_name}`.trim() || u.email : '') || '?');
       },
       toggle: () => run((u) => admin.setUserDisabled({ id: u.id, disabled: !u.disabled })),
       managesAdmins: () => this.managesAdmins,

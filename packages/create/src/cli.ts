@@ -6,13 +6,14 @@
  *   --name "Acme"  --slug acme  --url local | https://id.acme.com  --console-url  --portal-url
  *   --email log | resend  --resend-key re_...  --email-from "Acme <no-reply@acme.com>"  --yes
  */
+import { isSlug } from '@utilsbi/text';
 import { randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { generate, SLUG, type Choices } from './generate.js';
+import { generate, type Choices } from './generate.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const own = JSON.parse(readFileSync(join(here, '..', 'package.json'), 'utf8')) as { version: string };
@@ -73,7 +74,7 @@ async function main(): Promise<number> {
   const folder = resolve(positionals[0] ?? (await ask('Folder for the project?', 'my-identity')));
   const name = values.name ?? (await ask('Name on the sign-in pages?', basename(folder)));
   const slug = values.slug ?? (await ask('Short id?', toSlug(name) || 'identity'));
-  if (!SLUG.test(slug)) throw new Error(`"${slug}" must be lowercase letters, digits and hyphens, starting with a letter`);
+  if (!isSlug(slug)) throw new Error(`"${slug}" must be lowercase letters, digits and hyphens, starting with a letter`);
   const address = await chooseAddress();
   const email = await chooseEmail(!address.local);
   prompt?.close();

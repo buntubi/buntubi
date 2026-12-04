@@ -1,6 +1,6 @@
 /** The person signed in: avatar, greeting, address and when they joined. */
 import { defineCustomElement, prop, typedElement, type ElementAttributes } from '@fluixi/web-components';
-import { initials } from '../initials.js';
+import { initials } from '@utilsbi/text';
 import { useView } from '../view.js';
 import type { AccountHelloLogic } from './logic.js';
 import { AccountHelloView } from './view.js';
@@ -28,7 +28,7 @@ export class IdpAccountHello extends typedElement(props) {
       firstName: () => this.firstName || this.name || this.email,
       email: () => this.email,
       since: () => (this.createdAt ? new Intl.DateTimeFormat(this.locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(this.createdAt)) : ''),
-      initials: () => initials(this.name || this.email),
+      initials: () => (initials(this.name || this.email) || '?'),
       picture: () => this.picture,
       editHref: () => this.editHref,
     };
