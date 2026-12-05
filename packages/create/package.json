@@ -33,6 +33,6 @@
     "vitest": "^5.0.3"
   },
   "dependencies": {
-    "@utilsbi/text": "^0.1.0-alpha.0"
+    "@utilsbi/text": "^0.1.0"
   }
 }

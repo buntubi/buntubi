@@ -434,8 +434,8 @@ importers:
         specifier: workspace:*
         version: link:../packages/theme
       '@utilsbi/text':
-        specifier: ^0.1.0-alpha.0
-        version: 0.1.0-alpha.0
+        specifier: ^0.1.0
+        version: 0.1.0
       zod:
         specifier: ^4.1.0
         version: 4.6.7
@@ -459,8 +459,8 @@ importers:
   packages/create:
     dependencies:
       '@utilsbi/text':
-        specifier: ^0.1.0-alpha.0
-        version: 0.1.0-alpha.0
+        specifier: ^0.1.0
+        version: 0.1.0
     devDependencies:
       '@types/node':
         specifier: ^22.0.0
@@ -475,11 +475,11 @@ importers:
   packages/elements:
     dependencies:
       '@utilsbi/text':
-        specifier: ^0.1.0-alpha.0
-        version: 0.1.0-alpha.0
+        specifier: ^0.1.0
+        version: 0.1.0
       '@utilsbi/time':
-        specifier: ^0.1.0-alpha.0
-        version: 0.1.0-alpha.0
+        specifier: ^0.1.0
+        version: 0.1.0
     devDependencies:
       '@bambiste/countries':
         specifier: ^0.2.1
@@ -1625,12 +1625,12 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@utilsbi/text@0.1.0-alpha.0':
-    resolution: {integrity: sha512-WeA86Z/bYLqq52fTnFH6OnDI9iaxd/vBNXy1VXr+HHc3k/3OQcoopMhQRnjpP/JwQY6yiwQrHiZNNU2NHgeNVg==}
+  '@utilsbi/text@0.1.0':
+    resolution: {integrity: sha512-3N2R9uFAjnzF3PzveUfYnw9530ekTF7MTAAkNDYhQa7NVpPA6RJ8XejVBqOUnIKsW/bM1HXc9YYVFtaQ+JCWqA==}
     engines: {node: '>=20'}
 
-  '@utilsbi/time@0.1.0-alpha.0':
-    resolution: {integrity: sha512-EtTSPIW5tSF38DXOXWu65RnMT3OQedJjYIlhWCjWBiEcJpDvXmcTvcPmgYjMFw9Qx7O6NoOMjUp/3W1s3ajCvw==}
+  '@utilsbi/time@0.1.0':
+    resolution: {integrity: sha512-jjBXEAoA0abdoevuXm1Mm87kqYvr0Ga/GtntECXwEWJqcDSYMjr7PTNDZ6nkU2MWIMkOEgxIqmtGB8gbhnz0DQ==}
     engines: {node: '>=20'}
 
   '@vitest/mocker@5.0.4':
@@ -3695,9 +3695,9 @@ snapshots:
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
 
-  '@utilsbi/text@0.1.0-alpha.0': {}
+  '@utilsbi/text@0.1.0': {}
 
-  '@utilsbi/time@0.1.0-alpha.0': {}
+  '@utilsbi/time@0.1.0': {}
 
   '@vitest/mocker@5.0.4(vite@8.3.4(@types/node@22.20.5)(esbuild@0.27.7)(yaml@2.9.1))':
     dependencies:

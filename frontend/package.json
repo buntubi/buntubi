@@ -50,7 +50,7 @@
     "@idp/elements": "workspace:*",
     "@idp/shell": "workspace:*",
     "@idp/theme": "workspace:*",
-    "@utilsbi/text": "^0.1.0-alpha.0",
+    "@utilsbi/text": "^0.1.0",
     "zod": "^4.1.0"
   },
   "devDependencies": {
