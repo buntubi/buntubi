@@ -11,9 +11,7 @@ export const productBrowserView = (b: ProductBrowserLogic) => (
     <style scoped>{`
       .browser { display: grid; gap: 18px; }
       .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-      .search { position: relative; flex: 0 1 380px; }
-      .search svg { position: absolute; left: 12px; top: 50%; translate: 0 -50%; color: var(--idp-muted); pointer-events: none; }
-      .search :deep([data-input]) { padding-left: 36px; }
+      .search { flex: 0 1 380px; }
       .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
       .grid > :deep(idp-product-tile) { display: block; }
       .empty { margin: 0; color: var(--idp-muted); }
@@ -21,18 +19,20 @@ export const productBrowserView = (b: ProductBrowserLogic) => (
       @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .search { flex-basis: 100%; } }
     `}</style>
     <div class="bar">
-      <label class="search">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d={SEARCH} />
-        </svg>
+      <div class="search">
         <Input
           type="search"
+          leading={
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d={SEARCH} />
+            </svg>
+          }
           value={() => b.query()}
           placeholder={() => b.labels().search}
           aria-label={() => b.labels().search}
           onInput={(event: Event) => b.search((event.target as HTMLInputElement).value)}
         />
-      </label>
+      </div>
       <Show when={b.categories().length > 2}>
         <idp-segmented
           options={b.categories()}

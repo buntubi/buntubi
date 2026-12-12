@@ -10,16 +10,14 @@ export const accountSwitcherView = (a: AccountSwitcherLogic) => (
   <div part="account-switcher" class="switcher">
   <Popover placement="bottom-end" offset={8}>
     <style scoped>{`
-      /* The trigger wears fluixi-ui's outline button; the view sets only its shape and layout. */
-      .switcher :deep(.pill) { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px 0 4px; border-radius: 999px; }
-      .mark { flex: none; width: 28px; height: 28px; font-size: 11.5px; font-weight: 700; }
+      /* The trigger wears fluixi-ui's outline button: its size and shape are the skin's. */
+      .switcher :deep(.pill) { display: flex; align-items: center; gap: 8px; }
       .who { font-size: 13px; font-weight: 500; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       /* The popover draws the surface; the panel only lays out what is in it. */
       .panel { width: 320px; max-width: calc(100vw - 48px); display: grid; gap: 4px; }
       .caption { padding: 6px 10px 4px; font-size: 12px; color: var(--idp-muted); }
       .row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; }
       .row[data-current] { background: var(--idp-surface-2); }
-      .row .mark { width: 32px; height: 32px; font-size: 12px; }
       .names { flex: 1; min-width: 0; display: grid; }
       .name { font-weight: 600; font-size: 13px; }
       .email { font-size: 12px; color: var(--idp-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -31,7 +29,7 @@ export const accountSwitcherView = (a: AccountSwitcherLogic) => (
       .alert { margin: 0; padding: 4px 10px; color: var(--idp-bad); font-size: 12.5px; }
     `}</style>
     <PopoverTrigger class="pill" data-variant="outline" data-tone="neutral" aria-label={`${a.labels().menu}: ${a.current()?.name || a.current()?.email || ''}`}>
-      <Avatar class="mark" aria-hidden="true"><AvatarFallback>{() => (a.current() ? a.initials(a.current()!) : '')}</AvatarFallback></Avatar>
+      <Avatar size="sm" aria-hidden="true"><AvatarFallback>{() => (a.current() ? a.initials(a.current()!) : '')}</AvatarFallback></Avatar>
       <span class="who">{() => a.current()?.name || a.current()?.email || ''}</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="m6 9 6 6 6-6" />
@@ -44,7 +42,7 @@ export const accountSwitcherView = (a: AccountSwitcherLogic) => (
         <For each={a.accounts()} by={(entry) => entry.id}>
           {(entry) => (
             <div class="row" data-current={() => (entry().current ? '' : undefined)}>
-              <Avatar class="mark" aria-hidden="true"><AvatarFallback>{() => a.initials(entry())}</AvatarFallback></Avatar>
+              <Avatar size="sm" aria-hidden="true"><AvatarFallback>{() => a.initials(entry())}</AvatarFallback></Avatar>
               <span class="names">
                 <span class="name">{() => entry().name || entry().email}</span>
                 <span class="email">{() => entry().email}</span>
