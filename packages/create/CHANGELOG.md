@@ -1,5 +1,11 @@
 # create-buntubi
 
+## 0.10.1
+
+### Patch Changes
+
+- 476bc94: Project names are now checked with `isSlug` from `@utilsbi/text`.
+
 ## 0.10.0
 
 ## 0.9.1

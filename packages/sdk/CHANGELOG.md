@@ -1,5 +1,12 @@
 # @buntubi/sdk
 
+## 0.10.1
+
+### Patch Changes
+
+- 9841c32: The app receives a webhook delivery for `organization.created` with sequence 1 when it creates an organization via POST /v1/organizations.
+- 0239049: Webhook deliveries reach the app as soon as the change that records them commits, instead of up to the worker's interval (5 s) later.
+
 ## 0.10.0
 
 ### Minor Changes
