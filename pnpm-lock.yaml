@@ -480,6 +480,9 @@ importers:
 
   packages/elements:
     dependencies:
+      '@fluixi-ui/tokens':
+        specifier: ^0.4.0-alpha.29
+        version: 0.4.0-alpha.29(@fluixi/core@1.0.0-alpha.118(@fluixi/dom@1.0.0-alpha.118(@fluixi/reactive@1.0.0-alpha.118))(@fluixi/head@1.0.0-alpha.118(@fluixi/reactive@1.0.0-alpha.118))(@fluixi/jsx@1.0.0-alpha.118(@fluixi/dom@1.0.0-alpha.118(@fluixi/reactive@1.0.0-alpha.118))(@fluixi/reactive@1.0.0-alpha.118))(@fluixi/reactive@1.0.0-alpha.118)(@fluixi/router@1.0.0-alpha.118)(@fluixi/server@1.0.0-alpha.118(@fluixi/dom@1.0.0-alpha.118(@fluixi/reactive@1.0.0-alpha.118))(@fluixi/head@1.0.0-alpha.118(@fluixi/reactive@1.0.0-alpha.118))(@fluixi/reactive@1.0.0-alpha.118))(@fluixi/storage@1.0.0-alpha.118))(@fluixi/dom@1.0.0-alpha.118(@fluixi/reactive@1.0.0-alpha.118))(@fluixi/reactive@1.0.0-alpha.118)
       '@utilsbi/text':
         specifier: ^0.1.0
         version: 0.1.0

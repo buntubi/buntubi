@@ -1,4 +1,6 @@
 /** The default look: a selectable card, the tick and name on top with the review badge at the end. */
+// The card surface (data-card) is fluixi-ui's card slice: loaded here, not only by its Card.
+import '@fluixi-ui/tokens/css/card.css';
 import { For } from '@fluixi/core';
 import { Badge } from '@fluixi-ui/badge';
 import { Toggle } from '@fluixi-ui/toggle';

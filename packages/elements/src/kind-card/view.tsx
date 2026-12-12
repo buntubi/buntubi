@@ -1,4 +1,6 @@
 /** The default look: a selectable card with the icon in a tinted tile over the name and text. */
+// The card surface (data-card) is fluixi-ui's card slice: loaded here, not only by its Card.
+import '@fluixi-ui/tokens/css/card.css';
 import { Toggle } from '@fluixi-ui/toggle';
 import { viewToken } from '../view.js';
 import type { KindCardLogic } from './logic.js';

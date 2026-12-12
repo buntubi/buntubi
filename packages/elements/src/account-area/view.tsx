@@ -1,4 +1,6 @@
 /** The default look: a card that is one link, the mark and title, the note, the way in. */
+// The card surface (data-card) is fluixi-ui's card slice: loaded here, not only by its Card.
+import '@fluixi-ui/tokens/css/card.css';
 import { Link } from '../link.js';
 import { viewToken } from '../view.js';
 import type { AccountAreaLogic } from './logic.js';

@@ -1,4 +1,6 @@
 /** The default look: the label, the number large, a toned note; a link when it leads somewhere. */
+// The card surface (data-card) is fluixi-ui's card slice: loaded here, not only by its Card.
+import '@fluixi-ui/tokens/css/card.css';
 import { Show } from '@fluixi/core';
 import { Card } from '@fluixi-ui/card';
 import { Link } from '../link.js';

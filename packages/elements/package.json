@@ -403,6 +403,7 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
+    "@fluixi-ui/tokens": "^0.4.0-alpha.29",
     "@utilsbi/text": "^0.1.0",
     "@utilsbi/time": "^0.1.0"
   }

@@ -1,4 +1,6 @@
 /** The default look: a card with the name and a muted second line. */
+// The card surface (data-card) is fluixi-ui's card slice: loaded here, not only by its Card.
+import '@fluixi-ui/tokens/css/card.css';
 import { Show } from '@fluixi/core';
 import { Badge } from '@fluixi-ui/badge';
 import { Link } from '../link.js';
