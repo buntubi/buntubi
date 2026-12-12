@@ -18,6 +18,8 @@ OPACITY_RANGE = (0.2, 1.0)
 LIGHTS = ("diagonal", "vertical")
 HOVERS = ("off", "on")
 CARDS = ("solid", "glass")
+DENSITIES = ("compact", "default", "comfortable")
+DENSITY_RANGE = (0.0, 1.0)
 # The glass rim's variables, each a number held to its range (fluixi-ui's RIM_RANGES).
 RIM_RANGES = {"rim_opacity": (0.0, 1.0), "rim_width": (0.4, 3.0), "rim_glow": (0.0, 1.0)}
 AXES = (
@@ -33,6 +35,7 @@ AXES = (
     "light",
     "hover",
     "cards",
+    "density",
 )
 _NAME = re.compile(r"^[a-z][a-z0-9-]{0,31}$")
 
@@ -71,6 +74,16 @@ def clean(axis: str, value: Any) -> Any:
             isinstance(value, (int, float))
             and not isinstance(value, bool)
             and OPACITY_RANGE[0] <= value <= OPACITY_RANGE[1]
+        ):
+            return round(float(value), 2)
+    if axis == "density":
+        if value in DENSITIES:
+            return value
+        # An exact level, as for transparency.
+        if (
+            isinstance(value, (int, float))
+            and not isinstance(value, bool)
+            and DENSITY_RANGE[0] <= value <= DENSITY_RANGE[1]
         ):
             return round(float(value), 2)
     raise AppearanceError(f"invalid_{axis}")
@@ -147,6 +160,11 @@ def effective(user: Any) -> dict[str, Any]:
 
 def locks() -> list[str]:
     return sorted(axis for axis, rule in rules().items() if rule["locked"])
+
+
+def locked_values() -> dict[str, Any]:
+    """The axes the deployment locks and their values, for a page that has no account to ask."""
+    return {axis: rule["default"] for axis, rule in rules().items() if rule["locked"]}
 
 
 def state(user: Any) -> dict[str, Any]:

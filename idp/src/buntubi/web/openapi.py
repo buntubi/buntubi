@@ -627,6 +627,12 @@ _APPEARANCE = {
     "light": {"type": "string", "enum": ["diagonal", "vertical"]},
     "hover": {"type": "string", "enum": ["off", "on"]},
     "cards": {"type": "string", "enum": ["solid", "glass"]},
+    "density": {
+        "oneOf": [
+            {"type": "string", "enum": ["compact", "default", "comfortable"]},
+            {"type": "number", "minimum": 0, "maximum": 1},
+        ]
+    },
 }
 RESPONSE_SCHEMAS["AppearanceChoices"] = obj(_APPEARANCE)
 RESPONSE_SCHEMAS["AppearanceState"] = obj(

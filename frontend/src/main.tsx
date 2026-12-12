@@ -7,6 +7,7 @@ import { render, Show } from '@fluixi/core';
 import { Alert } from '@fluixi-ui/alert';
 import { AppearanceProvider } from '@fluixi-ui/theme';
 import { signInAppearance } from '@idp/theme/appearance';
+import { AppearanceLocks } from '@idp/shell/appearance';
 import type { ComponentChild } from '@fluixi/dom';
 import { signal } from '@fluixi/reactive/signal';
 import { Button } from '@fluixi-ui/button';
@@ -492,6 +493,8 @@ if (root && screen) {
     const appearance = signInAppearance(config.brand.skin, document.documentElement.dataset.ui);
     return (
       <AppearanceProvider {...appearance} cookieDomain={config.cookieDomain ?? undefined}>
+      {/* A client's own skin is as fixed on its pages as a skin the deployment locks. */}
+      <AppearanceLocks values={{ ...config.appearanceLocked, ...(config.brand.skin ? { skin: config.brand.skin } : {}) }} />
       <Page
         brand={config.brand}
         aside={look?.aside?.element}

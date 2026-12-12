@@ -22,6 +22,7 @@ from buntubi.models.profile_fields import STANDARD_FIELDS
 from buntubi.oauth.server import authorization, query_client
 from buntubi.security import csrf
 from buntubi.services import (
+    appearance,
     login_hint,
     mfa,
     passkeys,
@@ -101,6 +102,8 @@ def shell(element: str, *, account: bool = False, **props: Any) -> str:
         "brand": brand,
         # Where the reader's appearance choices are kept, shared with the console and the portal.
         "cookieDomain": get_settings().cookie_domain or None,
+        # The axes the deployment locks, with their values: signed out, the page has no account to ask.
+        "appearanceLocked": appearance.locked_values(),
         # The platform's own policies, linked under its pages.
         "links": {
             key: value for key, value in get_settings().brand().items() if key in ("privacy_url", "terms_url")

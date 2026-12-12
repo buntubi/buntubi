@@ -5,7 +5,7 @@
  * `useAppearance()`) to `read` and `apply`; nothing here depends on a UI library.
  */
 
-export const APPEARANCE_AXES = ['skin', 'scheme', 'accent', 'corner', 'transparency', 'backdrop', 'rim_opacity', 'rim_width', 'rim_glow', 'light', 'hover', 'cards'] as const;
+export const APPEARANCE_AXES = ['skin', 'scheme', 'accent', 'corner', 'transparency', 'backdrop', 'rim_opacity', 'rim_width', 'rim_glow', 'light', 'hover', 'cards', 'density'] as const;
 export type AppearanceAxis = (typeof APPEARANCE_AXES)[number];
 
 /** One value per axis; an axis left out is the deployment's default. */
@@ -26,6 +26,8 @@ export interface AppearanceChoices {
   hover?: 'off' | 'on';
   /** Whether cards, tables and the like are glass at rest. */
   cards?: 'solid' | 'glass';
+  /** A preset (compact, default, comfortable) or an exact level from 0 to 1. */
+  density?: string | number;
 }
 
 /** What the provider answers: what applies, the person's own choices, and the locked axes. */
@@ -65,6 +67,12 @@ export interface AppearanceSync {
   changed(): void;
   /** The axes the deployment locks, once loaded. */
   locked(): readonly AppearanceAxis[];
+  /**
+   * Clears the person's own choices: runs `local` (the page's own reset), then clears every axis
+   * that is not locked at the provider and applies what it answers, the deployment's defaults and
+   * locked values. Changes the page makes meanwhile are not saved.
+   */
+  reset(local: () => void): Promise<void>;
   stop(): void;
 }
 
@@ -73,6 +81,7 @@ export function createAppearanceSync(options: AppearanceSyncOptions): Appearance
   let locked: readonly AppearanceAxis[] = [];
   let timer: ReturnType<typeof setTimeout> | undefined;
   let stopped = false;
+  let resetting = false;
 
   const flush = async () => {
     timer = undefined;
@@ -104,11 +113,29 @@ export function createAppearanceSync(options: AppearanceSyncOptions): Appearance
       }
     },
     changed() {
-      if (stopped) return;
+      if (stopped || resetting) return;
       clearTimeout(timer);
       timer = setTimeout(() => void flush(), options.waitMs ?? 600);
     },
     locked: () => locked,
+    async reset(local) {
+      resetting = true;
+      clearTimeout(timer);
+      try {
+        local();
+        const cleared = Object.fromEntries(APPEARANCE_AXES.filter((axis) => !locked.includes(axis)).map((axis) => [axis, null]));
+        const state = await options.save(cleared);
+        if (stopped) return;
+        locked = state.locked;
+        options.apply(state.appearance);
+        saved = options.read();
+      } catch (error) {
+        options.onError?.(error);
+      } finally {
+        clearTimeout(timer);
+        resetting = false;
+      }
+    },
     stop() {
       stopped = true;
       clearTimeout(timer);

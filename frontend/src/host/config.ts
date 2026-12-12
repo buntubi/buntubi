@@ -1,3 +1,5 @@
+import type { AppearanceChoices } from '@buntubi/sdk/appearance';
+
 /** What the provider writes into each page: which screen, in which language, for which client. */
 export type Locale = 'fr' | 'en';
 
@@ -23,6 +25,8 @@ export interface PageConfig {
   links?: { privacy_url?: string; terms_url?: string };
   /** The parent domain the appearance choices are kept for (IDP_COOKIE_DOMAIN). */
   cookieDomain?: string | null;
+  /** The appearance axes the deployment locks, with their values. */
+  appearanceLocked?: AppearanceChoices;
   props: Record<string, unknown>;
 }
 

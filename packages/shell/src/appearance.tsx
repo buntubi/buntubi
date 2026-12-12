@@ -8,10 +8,11 @@
 import { Show, onMount } from '@fluixi/core';
 import type { ComponentChild } from '@fluixi/dom';
 import { effect, signal } from '@fluixi/reactive/signal';
-import { AccentPicker, BackdropSelect, CardsPicker, ColorSchemePicker, CornerPicker, DEFAULT_APPEARANCE_LABELS, HoverPicker, LightPicker, RimControl, SkinSelect, TransparencyControl, type AppearanceLabels } from '@fluixi-ui/appearance';
+import { AccentPicker, BackdropSelect, CardsPicker, ColorSchemePicker, CornerPicker, DEFAULT_APPEARANCE_LABELS, DensityPicker, HoverPicker, LightPicker, RimControl, SkinSelect, TransparencyControl, type AppearanceLabels } from '@fluixi-ui/appearance';
+import { Button } from '@fluixi-ui/button';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogOverlay, DialogPortal, DialogTitle } from '@fluixi-ui/dialog';
 import { useAppearance } from '@fluixi-ui/theme';
-import { createAppearanceSync, type AppearanceAxis, type AppearanceChoices, type AppearanceState } from '@buntubi/sdk/appearance';
+import { createAppearanceSync, type AppearanceSync as AccountSync, type AppearanceAxis, type AppearanceChoices, type AppearanceState } from '@buntubi/sdk/appearance';
 
 const RIM_KEYS = ['opacity', 'width', 'glow'] as const;
 
@@ -21,6 +22,12 @@ export const openAppearanceDialog = () => appearanceDialogOpen.set(true);
 
 /** The axes the deployment locks, once the account has answered. */
 const locked = signal<readonly AppearanceAxis[]>([]);
+
+/** The account's sync once it has loaded; none on a page without an account. */
+const account = signal<AccountSync | null>(null);
+
+/** The locked values a page without an account was given (`AppearanceLocks`). */
+const pageLocks = signal<AppearanceChoices>({});
 
 export interface AppearanceDialogLabels {
   title: string;
@@ -46,6 +53,15 @@ export interface AppearanceDialogProps {
 export function AppearanceDialog(props: AppearanceDialogProps): ComponentChild {
   const appearance = useAppearance();
   const label = (key: keyof AppearanceLabels) => props.labels.controls?.[key] ?? DEFAULT_APPEARANCE_LABELS[key];
+  // With an account, its choices are cleared too and the deployment's defaults and locks come back.
+  const reset = () => {
+    const sync = account();
+    if (sync) void sync.reset(() => appearance.reset()).then(() => locked.set(sync.locked()));
+    else {
+      appearance.reset();
+      applyChoices(appearance, pageLocks());
+    }
+  };
   // A field is offered while none of its axes is locked.
   const free = (axes: AppearanceAxis[]) => axes.every((axis) => !locked().includes(axis));
   const Field = (field: { axis: AppearanceAxis | AppearanceAxis[]; title: string; children: ComponentChild }) => (
@@ -68,7 +84,7 @@ export function AppearanceDialog(props: AppearanceDialogProps): ComponentChild {
         .titles :deep(p) { margin: 0; font-size: 13px; color: var(--flx-ui-color-fg-muted); }
         .field-title { font-size: 13px; font-weight: 500; }
         .field-locked { font-size: 13px; color: var(--flx-ui-color-fg-muted); }
-        .footer { display: flex; justify-content: flex-end; margin-top: 16px; flex: none; }
+        .footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; flex: none; }
       `}</style>
       <DialogPortal>
         <DialogOverlay />
@@ -93,6 +109,9 @@ export function AppearanceDialog(props: AppearanceDialogProps): ComponentChild {
             </Field>
             <Field axis="corner" title={label('corner')}>
               <CornerPicker label={label('corner')} names={props.labels.names} />
+            </Field>
+            <Field axis="density" title={label('density')}>
+              <DensityPicker label={label('density')} sliderLabel={label('densityLevel')} names={props.labels.names} />
             </Field>
             <Show when={!props.hideAccent}>
               <Field axis="accent" title={label('accent')}>
@@ -127,6 +146,9 @@ export function AppearanceDialog(props: AppearanceDialogProps): ComponentChild {
             </Show>
           </div>
           <div class="footer">
+            <Button variant="outline" tone="neutral" size="md" data-appearance-control="reset" onPress={reset}>
+              {label('reset')}
+            </Button>
             {/* The close control wears fluixi-ui's button attributes, as the theme menu's trigger does. */}
             <DialogClose data-variant="solid" data-tone="primary" data-size="md">
               {props.labels.done}
@@ -136,6 +158,47 @@ export function AppearanceDialog(props: AppearanceDialogProps): ComponentChild {
       </DialogPortal>
     </Dialog>
   );
+}
+
+type Controls = ReturnType<typeof useAppearance>;
+
+/** The choices in force on the page. */
+function readChoices(appearance: Controls): AppearanceChoices {
+  const backdrop = appearance.backdrop.value();
+  return {
+    skin: appearance.skin.value(),
+    scheme: appearance.scheme.value() as AppearanceChoices['scheme'],
+    accent: appearance.accent.value(),
+    corner: appearance.corner.value(),
+    transparency: appearance.transparency.custom() ? appearance.transparency.opacity() : appearance.transparency.preset(),
+    ...(backdrop ? { backdrop } : {}),
+    // A rim value only while one is chosen: left alone, it is the skin's own and not the person's.
+    ...Object.fromEntries(RIM_KEYS.filter((key) => appearance.rim.custom(key)).map((key) => [`rim_${key}`, appearance.rim.value(key)])),
+    light: appearance.light.value(),
+    hover: appearance.hover.value(),
+    cards: appearance.cards.value(),
+    density: appearance.density.custom() ? appearance.density.level() : appearance.density.preset(),
+  };
+}
+
+/** Puts `choices` on the page; an axis left out keeps what it has. */
+function applyChoices(appearance: Controls, choices: AppearanceChoices): void {
+  if (choices.skin) appearance.skin.set(choices.skin);
+  if (choices.scheme) appearance.scheme.set(choices.scheme);
+  if (choices.accent) appearance.accent.set(choices.accent);
+  if (choices.corner) appearance.corner.set(choices.corner);
+  if (typeof choices.transparency === 'number') appearance.transparency.setOpacity(choices.transparency);
+  else if (choices.transparency) appearance.transparency.setPreset(choices.transparency as Parameters<typeof appearance.transparency.setPreset>[0]);
+  if (choices.backdrop) appearance.backdrop.set(choices.backdrop);
+  for (const key of RIM_KEYS) {
+    const value = choices[`rim_${key}` as const];
+    if (typeof value === 'number') appearance.rim.set(key, value);
+  }
+  if (choices.light) appearance.light.set(choices.light);
+  if (choices.hover) appearance.hover.set(choices.hover);
+  if (choices.cards) appearance.cards.set(choices.cards);
+  if (typeof choices.density === 'number') appearance.density.setLevel(choices.density);
+  else if (choices.density) appearance.density.setPreset(choices.density as Parameters<typeof appearance.density.setPreset>[0]);
 }
 
 export interface AppearanceSyncProps {
@@ -148,50 +211,37 @@ export interface AppearanceSyncProps {
 export function AppearanceSync(props: AppearanceSyncProps): ComponentChild {
   const appearance = useAppearance();
   const started = signal(false);
-  const read = (): AppearanceChoices => {
-    const backdrop = appearance.backdrop.value();
-    return {
-      skin: appearance.skin.value(),
-      scheme: appearance.scheme.value() as AppearanceChoices['scheme'],
-      accent: appearance.accent.value(),
-      corner: appearance.corner.value(),
-      transparency: appearance.transparency.custom() ? appearance.transparency.opacity() : appearance.transparency.preset(),
-      ...(backdrop ? { backdrop } : {}),
-      // A rim value only while one is chosen: left alone, it is the skin's own and not the person's.
-      ...Object.fromEntries(RIM_KEYS.filter((key) => appearance.rim.custom(key)).map((key) => [`rim_${key}`, appearance.rim.value(key)])),
-      light: appearance.light.value(),
-      hover: appearance.hover.value(),
-      cards: appearance.cards.value(),
-    };
-  };
-  const apply = (choices: AppearanceChoices) => {
-    if (choices.skin) appearance.skin.set(choices.skin);
-    if (choices.scheme) appearance.scheme.set(choices.scheme);
-    if (choices.accent) appearance.accent.set(choices.accent);
-    if (choices.corner) appearance.corner.set(choices.corner);
-    if (typeof choices.transparency === 'number') appearance.transparency.setOpacity(choices.transparency);
-    else if (choices.transparency) appearance.transparency.setPreset(choices.transparency as Parameters<typeof appearance.transparency.setPreset>[0]);
-    if (choices.backdrop) appearance.backdrop.set(choices.backdrop);
-    for (const key of RIM_KEYS) {
-      const value = choices[`rim_${key}` as const];
-      if (typeof value === 'number') appearance.rim.set(key, value);
-    }
-    if (choices.light) appearance.light.set(choices.light);
-    if (choices.hover) appearance.hover.set(choices.hover);
-    if (choices.cards) appearance.cards.set(choices.cards);
-  };
-  const sync = createAppearanceSync({ load: props.load, save: props.save, read, apply, onError: props.onError });
+  const read = () => readChoices(appearance);
+  const sync = createAppearanceSync({ load: props.load, save: props.save, read, apply: (choices) => applyChoices(appearance, choices), onError: props.onError });
   onMount(() => {
     void sync.start().then((loaded) => {
       locked.set(sync.locked());
       started.set(loaded);
+      if (loaded) account.set(sync);
     });
-    return () => sync.stop();
+    return () => {
+      sync.stop();
+      if (account() === sync) account.set(null);
+    };
   });
   // Every choice read here is tracked: a change on the page schedules a save.
   effect(() => {
     read();
     if (started()) sync.changed();
+  });
+  return null;
+}
+
+/**
+ * Renders nothing: for a page with no account (the sign-in pages), puts the deployment's locked
+ * values on it and keeps their controls out of the dialog. A reset puts them back.
+ */
+export function AppearanceLocks(props: { values: AppearanceChoices }): ComponentChild {
+  const appearance = useAppearance();
+  onMount(() => {
+    pageLocks.set(props.values);
+    locked.set(Object.keys(props.values) as AppearanceAxis[]);
+    applyChoices(appearance, props.values);
   });
   return null;
 }

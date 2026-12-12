@@ -10,6 +10,14 @@ import type { OrganizationSelectLabels } from '../elements/organization-select/o
 import type { DeviceActivateLabels } from '../elements/device-activate/device-activate.js';
 import type { MfaVerifyLabels } from '../elements/mfa-verify/mfa-verify.js';
 import type { SecureAccountLabels } from '@idp/elements/secure-account/logic';
+import { APPEARANCE_WORDS } from '@idp/shell/appearance-words';
+import type { ThemeToggleLabels } from '@idp/shell/theme-toggle';
+
+/** The appearance dialog signed out: the choices stay on this device until the account takes over. */
+const SIGNED_OUT_APPEARANCE = {
+  fr: { ...APPEARANCE_WORDS.fr, dialog: { ...APPEARANCE_WORDS.fr.dialog, description: 'S’applique tout de suite, sur cet appareil.' } },
+  en: { ...APPEARANCE_WORDS.en, dialog: { ...APPEARANCE_WORDS.en.dialog, description: 'Applies at once, on this device.' } },
+};
 import type { SocialButtonsLabels } from '@idp/elements/social-buttons/logic';
 import type { CompleteProfileLabels } from '../elements/complete-profile/complete-profile.js';
 import type { AcceptTermsLabels } from '../elements/accept-terms/accept-terms.js';
@@ -85,7 +93,7 @@ export interface Text {
   consent: ConsentLabels;
   accountSelect: AccountSelectLabels;
   organizationSelect: OrganizationSelectLabels;
-  theme: { theme: string; schemes: { light: string; dark: string; system: string }; skins: { title: string; names: Record<string, string> } };
+  theme: ThemeToggleLabels & { skins: NonNullable<ThemeToggleLabels['skins']> };
   deviceActivate: DeviceActivateLabels;
   mfaVerify: MfaVerifyLabels;
   secureAccount: SecureAccountLabels;
@@ -230,7 +238,7 @@ const fr: Text = {
     deny: 'Annuler',
     pending: 'Un instant',
   },
-  theme: { theme: 'Thème', schemes: { light: 'Clair', dark: 'Sombre', system: 'Système' }, skins: { title: 'Style', names: { soft: 'Doux', fluixi: 'Fluixi', material: 'Material', paper: 'Papier', glass: 'Verre' } } },
+  theme: { theme: 'Thème', schemes: { light: 'Clair', dark: 'Sombre', system: 'Système' }, appearance: SIGNED_OUT_APPEARANCE.fr, skins: { title: 'Style', names: { soft: 'Doux', fluixi: 'Fluixi', material: 'Material', paper: 'Papier', glass: 'Verre' } } },
   accountSelect: {
     other: 'Utiliser un autre compte',
     signedIn: 'Connecté',
@@ -536,7 +544,7 @@ const en: Text = {
     deny: 'Cancel',
     pending: 'One moment',
   },
-  theme: { theme: 'Theme', schemes: { light: 'Light', dark: 'Dark', system: 'System' }, skins: { title: 'Style', names: { soft: 'Soft', fluixi: 'Fluixi', material: 'Material', paper: 'Paper', glass: 'Glass' } } },
+  theme: { theme: 'Theme', schemes: { light: 'Light', dark: 'Dark', system: 'System' }, appearance: SIGNED_OUT_APPEARANCE.en, skins: { title: 'Style', names: { soft: 'Soft', fluixi: 'Fluixi', material: 'Material', paper: 'Paper', glass: 'Glass' } } },
   accountSelect: {
     other: 'Use another account',
     signedIn: 'Signed in',

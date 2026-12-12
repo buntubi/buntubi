@@ -64,6 +64,33 @@ describe('createAppearanceSync', () => {
     await vi.advanceTimersByTimeAsync(1000);
     expect(attempts).toBe(2);
   });
+
+  it('resets by clearing every axis the deployment leaves open, then shows its defaults and locks', async () => {
+    let page: AppearanceChoices = { skin: 'soft', corner: 'default', density: 'compact' };
+    const save = vi.fn(async (_changes: Record<string, unknown>) => state({ skin: 'glass', corner: 'round' }, ['corner']));
+    const sync = createAppearanceSync({ load: async () => state({ skin: 'paper', corner: 'round', density: 0.2 }, ['corner']), save, read: () => page, apply: (choices) => (page = { ...page, ...choices }) });
+    await sync.start();
+
+    // The page's own reset puts its defaults on, which are not saved as the person's choices.
+    await sync.reset(() => {
+      page = { skin: 'soft', corner: 'default' };
+      sync.changed();
+    });
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(save).toHaveBeenCalledTimes(1);
+    const cleared = save.mock.calls[0]![0];
+    expect(cleared).not.toHaveProperty('corner');
+    expect(Object.values(cleared).every((value) => value === null)).toBe(true);
+    expect(cleared).toHaveProperty('density', null);
+    expect(page).toMatchObject({ skin: 'glass', corner: 'round' });
+
+    // A change after the reset is saved as usual.
+    page = { ...page, density: 'comfortable' };
+    sync.changed();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(save).toHaveBeenLastCalledWith({ density: 'comfortable' });
+    sync.stop();
+  });
 });
 
 describe('appearanceClient', () => {
