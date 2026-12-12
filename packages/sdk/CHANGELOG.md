@@ -1,5 +1,11 @@
 # @buntubi/sdk
 
+## 0.11.0
+
+### Minor Changes
+
+- 27095b4: Density now appears as an appearance axis with presets `compact`, `default`, `comfortable` or an exact level from 0 to 1, and `AppearanceSync.reset(local)` now clears every open axis before applying the provider's answer.
+
 ## 0.10.1
 
 ### Patch Changes
