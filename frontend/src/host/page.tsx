@@ -4,6 +4,8 @@
  */
 import { Dynamic, Show } from '@fluixi/core';
 import { Button } from '@fluixi-ui/button';
+import { Card, CardBody } from '@fluixi-ui/card';
+import { Stack } from '@fluixi-ui/layout';
 import { ThemeToggle, type ThemeToggleLabels } from '@idp/shell/theme-toggle';
 import type { ComponentChild } from '@fluixi/dom';
 import type { Brand, Locale } from './config.js';
@@ -75,13 +77,20 @@ export function Page(props: PageProps): ComponentChild {
       <div class="idp-card-page">
         <Tools theme={props.theme} language={props.languageLabel} href={switchHref} lang={other()} />
         <main class="idp-card">
-          <header class="idp-card-head">
-            <BrandSquare brand={props.brand} />
-            <h1>{() => props.title}</h1>
-            {() => (props.subtitle ? <p>{props.subtitle}</p> : null)}
-          </header>
-          {props.children}
-          <footer class="idp-card-note">{props.footer}</footer>
+          {/* The skin's card: glass under glass, the skin's border and radius elsewhere. */}
+          <Card>
+            <CardBody>
+              <Stack gap={5}>
+                <header class="idp-card-head">
+                  <BrandSquare brand={props.brand} />
+                  <h1>{() => props.title}</h1>
+                  {() => (props.subtitle ? <p>{props.subtitle}</p> : null)}
+                </header>
+                {props.children}
+                <footer class="idp-card-note">{props.footer}</footer>
+              </Stack>
+            </CardBody>
+          </Card>
         </main>
         <nav class="idp-card-links" aria-label={props.languageLabel}>
           {(props.links ?? []).map((link) => (

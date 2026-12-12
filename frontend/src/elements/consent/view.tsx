@@ -11,7 +11,8 @@ export const consentView = ({ answering, decide, error, label, pending, clientLo
   (
       <div class="idp-form idp-consent">
         <div class="idp-consent-app">
-          <Avatar class="idp-consent-logo" aria-hidden="true">
+          {/* An app's logo is a rounded square, not a person's circle. */}
+          <Avatar size="lg" aria-hidden="true" fx={{ borderRadius: 'var(--flx-ui-radius-lg)', flex: 'none' }}>
             {() => (clientLogo() ? <AvatarImage src={clientLogo()} alt="" /> : null)}
             <AvatarFallback>{() => initials(clientName())}</AvatarFallback>
           </Avatar>
@@ -19,7 +20,7 @@ export const consentView = ({ answering, decide, error, label, pending, clientLo
             <strong>{() => clientName()}</strong> {() => label().wants}
           </p>
         </div>
-        {() => (warning() ? <p class="idp-consent-warning" role="note">{warning()}</p> : null)}
+        {() => (warning() ? <Alert variant="warning" role="note">{warning()}</Alert> : null)}
         <ul class="idp-consent-scopes">
           <For each={scopes()}>{(scope) => <li data-scope={scope.id}>{scope.text}</li>}</For>
         </ul>
