@@ -16,6 +16,8 @@ export interface OrganizationItem {
 }
 
 export interface OrganizationSelectLabels {
+  /** The list's name for assistive technology. */
+  list: string;
   /** The subtitle with an app: {app} is its name. */
   continueTo: string;
   /** The note under the list with an app. */
@@ -24,6 +26,7 @@ export interface OrganizationSelectLabels {
 }
 
 export const organizationSelectLabels: OrganizationSelectLabels = {
+  list: 'Your organizations',
   continueTo: 'to continue to {app}',
   sees: '{app} works in the organization you choose, and only there.',
   roles: { owner: 'Owner', admin: 'Admin', billing: 'Billing', member: 'Member', guest: 'Guest' },

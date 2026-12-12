@@ -240,12 +240,14 @@ const fr: Text = {
   },
   theme: { theme: 'Thème', schemes: { light: 'Clair', dark: 'Sombre', system: 'Système' }, appearance: SIGNED_OUT_APPEARANCE.fr, skins: { title: 'Style', names: { soft: 'Doux', fluixi: 'Fluixi', material: 'Material', paper: 'Papier', glass: 'Verre' } } },
   accountSelect: {
+    list: 'Vos comptes',
     other: 'Utiliser un autre compte',
     signedIn: 'Connecté',
     continueTo: 'pour continuer vers {app}',
     sees: '{app} voit le compte que vous choisissez, et seulement ce que vous autorisez.',
   },
   organizationSelect: {
+    list: 'Vos organisations',
     continueTo: 'pour continuer vers {app}',
     sees: '{app} travaille dans l’organisation que vous choisissez, et seulement là.',
     roles: { owner: 'Propriétaire', admin: 'Administrateur', billing: 'Facturation', member: 'Membre', guest: 'Invité' },
@@ -546,12 +548,14 @@ const en: Text = {
   },
   theme: { theme: 'Theme', schemes: { light: 'Light', dark: 'Dark', system: 'System' }, appearance: SIGNED_OUT_APPEARANCE.en, skins: { title: 'Style', names: { soft: 'Soft', fluixi: 'Fluixi', material: 'Material', paper: 'Paper', glass: 'Glass' } } },
   accountSelect: {
+    list: 'Your accounts',
     other: 'Use another account',
     signedIn: 'Signed in',
     continueTo: 'to continue to {app}',
     sees: '{app} sees the account you choose, and only what you allow.',
   },
   organizationSelect: {
+    list: 'Your organizations',
     continueTo: 'to continue to {app}',
     sees: '{app} works in the organization you choose, and only there.',
     roles: { owner: 'Owner', admin: 'Admin', billing: 'Billing', member: 'Member', guest: 'Guest' },

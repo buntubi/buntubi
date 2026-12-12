@@ -7,7 +7,6 @@ import { AccountSelectView } from './view.js';
 import { defineCustomElement, prop, typedElement, type ElementAttributes } from '@fluixi/web-components';
 import { signal } from '@fluixi/reactive/signal';
 import type { ElementAction } from '../shared/element-action.js';
-import './account-select.css';
 
 export interface AccountItem {
   id: string;
@@ -17,6 +16,8 @@ export interface AccountItem {
 }
 
 export interface AccountSelectLabels {
+  /** The list's name for assistive technology. */
+  list: string;
   other: string;
   signedIn: string;
   /** The subtitle with an app: {app} is its name. */
@@ -26,6 +27,7 @@ export interface AccountSelectLabels {
 }
 
 export const accountSelectLabels: AccountSelectLabels = {
+  list: 'Your accounts',
   other: 'Use another account',
   signedIn: 'Signed in',
   continueTo: 'to continue to {app}',
@@ -42,9 +44,6 @@ const props = {
   action: prop.any<ElementAction<{ id: string }> | undefined>(undefined),
   labels: prop.object<Partial<AccountSelectLabels>>({}),
 };
-
-// Each avatar takes a tone in turn, so two accounts of one person still look apart.
-export const TONES = ['accent', 'ok', 'info', 'warn'];
 
 export class IdpAccountSelect extends typedElement(props) {
   /** What the view draws from; a deployment can give its own view (UI plugin `views`). */

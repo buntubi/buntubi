@@ -1,36 +1,23 @@
 /** The default look of idp-organization-select: the account list's rows, one per organization. */
-import { For } from '@fluixi/core';
-import { Button } from '@fluixi-ui/button';
 import { initials } from '@utilsbi/text';
-import { TONES } from '../account-select/account-select.js';
 import { viewToken } from '@buntubi/sdk/view';
+import { ChoiceList } from '../shared/choice-list.js';
 import type { OrganizationSelectLogic } from './organization-select.js';
 
 export const organizationSelectView = ({ busy, choose, label, organizations }: OrganizationSelectLogic) => (
-  <ul class="idp-accounts">
-    <For each={organizations()}>
-      {(organization, index) => (
-        <li>
-          <Button
-            variant="ghost"
-            tone="neutral"
-            class="idp-account"
-            aria-busy={() => (busy() === organization.id ? 'true' : 'false')}
-            disabled={busy() !== null}
-            onPress={() => choose(organization.id)}
-          >
-            <span class="idp-account-avatar" data-tone={TONES[index() % TONES.length]} aria-hidden="true">
-              {initials(organization.name)}
-            </span>
-            <span class="idp-account-text">
-              <span class="idp-account-name">{organization.name}</span>
-            </span>
-            <span class="idp-account-state">{() => label().roles[organization.role] ?? organization.role}</span>
-          </Button>
-        </li>
-      )}
-    </For>
-  </ul>
+  <ChoiceList
+    label={label().list}
+    busy={busy}
+    onChoose={(id) => void choose(id)}
+    choices={() =>
+      organizations().map((organization) => ({
+        id: organization.id,
+        title: organization.name,
+        state: label().roles[organization.role] ?? organization.role,
+        initials: initials(organization.name),
+      }))
+    }
+  />
 );
 
 export const OrganizationSelectView = viewToken<OrganizationSelectLogic>('idp-organization-select', organizationSelectView);
