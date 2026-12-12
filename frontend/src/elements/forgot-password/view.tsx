@@ -21,7 +21,7 @@ export const forgotPasswordView = ({ error, form, label, pending, sent, submit }
               <Input type="email" name="email" autocomplete="email" value={b.value()} onInput={b.onInput} onBlur={b.onBlur} />
             )}
           </FormField>
-          <Button type="submit" variant="solid" data-part="submit" disabled={pending()}>
+          <Button type="submit" variant="solid" size="lg" data-part="submit" disabled={pending()}>
             {() => (pending() ? label().pending : label().submit)}
           </Button>
         </Form>

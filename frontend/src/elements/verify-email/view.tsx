@@ -30,7 +30,7 @@ export const verifyEmailView = ({ askAgain, code, label, problem, resend, resent
           onValueChange={(value: string) => code.set(value)}
           onComplete={submit}
         />
-        <Button type="submit" variant="solid" data-part="submit" disabled={verify.pending()}>
+        <Button type="submit" variant="solid" size="lg" data-part="submit" disabled={verify.pending()}>
           {() => (verify.pending() ? label().pending : label().submit)}
         </Button>
         <Button type="button" variant="ghost" disabled={resend.pending()} onPress={askAgain}>

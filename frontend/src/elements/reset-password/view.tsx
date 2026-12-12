@@ -20,7 +20,7 @@ export const resetPasswordView = ({ error, form, label, password, pending, submi
             <Input type="password" name="confirm" autocomplete="new-password" value={b.value()} onInput={b.onInput} onBlur={b.onBlur} />
           )}
         </FormField>
-        <Button type="submit" variant="solid" data-part="submit" disabled={pending()}>
+        <Button type="submit" variant="solid" size="lg" data-part="submit" disabled={pending()}>
           {() => (pending() ? label().pending : label().submit)}
         </Button>
       </Form>

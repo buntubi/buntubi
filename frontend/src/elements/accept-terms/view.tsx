@@ -14,7 +14,7 @@ export const acceptTermsView = ({ error, form, label, pending, submit, terms }: 
       const toAccept = terms();
       return toAccept ? <TermsCheck control={form.get('acceptTerms')} terms={toAccept} labels={label()} /> : null;
     }}
-    <Button type="submit" variant="solid" data-part="submit" disabled={pending()}>
+    <Button type="submit" variant="solid" size="lg" data-part="submit" disabled={pending()}>
       {() => (pending() ? label().pending : label().submit)}
     </Button>
   </Form>

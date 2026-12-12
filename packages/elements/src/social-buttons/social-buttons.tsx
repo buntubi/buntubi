@@ -5,6 +5,7 @@
  */
 import { defineCustomElement, prop, typedElement, type ElementAttributes } from '@fluixi/web-components';
 import { useView } from '../view.js';
+import { buttonSize } from '../social-button/logic.js';
 import { socialButtonsLabels, type SocialButtonsLabels, type SocialButtonsLogic, type SocialProviderItem } from './logic.js';
 import { SocialButtonsView } from './view.js';
 
@@ -13,6 +14,8 @@ const props = {
   labels: prop.object<Partial<SocialButtonsLabels>>({}),
   /** The address an app named, passed on to the provider. */
   loginHint: prop.string(''),
+  /** Each button's size: `sm`, `md` or `lg`. */
+  size: prop.string('md'),
 };
 
 export class IdpSocialButtons extends typedElement(props) {
@@ -20,6 +23,7 @@ export class IdpSocialButtons extends typedElement(props) {
     const labels = () => ({ ...socialButtonsLabels, ...this.labels });
     const logic: SocialButtonsLogic = {
       labels,
+      size: () => buttonSize(this.size),
       items: () =>
         (this.providers ?? []).map((item) => ({
           provider: item.id,

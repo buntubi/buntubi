@@ -12,7 +12,7 @@ export const socialButtonsView = (s: SocialButtonsLogic) => (
         .separator { display: flex; align-items: center; gap: 12px; margin-block: 6px; color: var(--idp-muted); font-size: 13px; }
         .separator::before, .separator::after { content: ''; flex: 1; border-top: 1px solid var(--idp-border); }
       `}</style>
-      <For each={s.items()}>{(item) => <idp-social-button provider={item.provider} label={item.label} href={item.href} />}</For>
+      <For each={s.items()}>{(item) => <idp-social-button provider={item.provider} label={item.label} href={item.href} size={s.size()} />}</For>
       <p class="separator" role="separator">
         {() => s.labels().separator}
       </p>

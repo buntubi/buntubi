@@ -24,7 +24,7 @@ export const mfaVerifyView = ({ askPasskey, backup, canPasskey, code, hasCode, l
               <p class="idp-note">{() => (canPasskey() ? label().passkeyIntro : label().passkeyUnavailable)}</p>
               {() => (passkey.error() ? <Alert variant="danger" class="idp-alert">{passkey.error()}</Alert> : null)}
               <Show when={canPasskey()}>
-                <Button type="button" variant="solid" data-part="passkey" disabled={passkey.pending()} onPress={askPasskey}>
+                <Button type="button" variant="solid" size="lg" data-part="passkey" disabled={passkey.pending()} onPress={askPasskey}>
                   {() => (passkey.pending() ? label().passkeyPending : label().usePasskey)}
                 </Button>
               </Show>
@@ -58,11 +58,11 @@ export const mfaVerifyView = ({ askPasskey, backup, canPasskey, code, hasCode, l
               />
             )}
           </Show>
-          <Button type="submit" variant="solid" data-part="submit" disabled={pending()}>
+          <Button type="submit" variant="solid" size="lg" data-part="submit" disabled={pending()}>
             {() => (pending() ? label().pending : label().submit)}
           </Button>
           <Show when={canPasskey()}>
-            <Button type="button" variant="outline" tone="neutral" data-part="passkey" disabled={passkey.pending()} onPress={askPasskey}>
+            <Button type="button" variant="outline" tone="neutral" size="lg" data-part="passkey" disabled={passkey.pending()} onPress={askPasskey}>
               {() => (passkey.pending() ? label().passkeyPending : label().usePasskey)}
             </Button>
           </Show>

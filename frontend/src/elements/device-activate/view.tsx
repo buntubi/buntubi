@@ -20,10 +20,10 @@ export const deviceActivateView = ({ code, decide, label, pending, problem }: De
           onValueChange={(value: string) => code.set(clean(value))}
         />
         <div class="idp-actions">
-          <Button type="button" variant="outline" disabled={pending()} onPress={() => decide(false)}>
+          <Button type="button" variant="outline" size="lg" disabled={pending()} onPress={() => decide(false)}>
             {() => label().deny}
           </Button>
-          <Button type="button" variant="solid" disabled={pending()} onPress={() => decide(true)}>
+          <Button type="button" variant="solid" size="lg" disabled={pending()} onPress={() => decide(true)}>
             {() => (pending() ? label().pending : label().approve)}
           </Button>
         </div>

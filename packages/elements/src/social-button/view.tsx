@@ -12,7 +12,7 @@ export const socialButtonView = (b: SocialButtonLogic) => (
       svg { width: 18px; height: 18px; }
       svg path:not([fill]) { fill: currentColor; }
     `}</style>
-    <Button variant="outline" tone="neutral" onPress={() => b.go()}>
+    <Button variant="outline" tone="neutral" size={b.size()} onPress={() => b.go()}>
       {() => {
         const icon = b.icon();
         return icon ? (

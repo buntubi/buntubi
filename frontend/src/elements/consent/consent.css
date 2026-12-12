@@ -1,59 +1,62 @@
-.idp-consent-app {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.idp-consent-app p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.4;
-}
-.idp-consent-logo {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-}
-.idp-consent-scopes {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.idp-consent-scopes li {
-  position: relative;
-  padding-left: 22px;
-  font-size: 14.5px;
-  line-height: 1.45;
-}
-.idp-consent-scopes li::before {
-  content: '';
-  position: absolute;
-  left: 4px;
-  top: 0.55em;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--flx-ui-color-primary);
-}
-.idp-consent-warning {
-  margin: 0;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: var(--flx-ui-color-warning-subtle, rgba(234, 179, 8, 0.14));
-  color: var(--flx-ui-color-warning-text, inherit);
-  font-size: 14px;
-  line-height: 1.45;
-}
-.idp-consent-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin: 0;
-  font-size: 13.5px;
-}
-.idp-consent-links a {
-  color: var(--flx-ui-color-fg-muted);
+/* Under fluixi-ui's components and skins: layout and spacing here, the controls' look stays the skin's. */
+@layer flx.base {
+  .idp-consent-app {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .idp-consent-app p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .idp-consent-logo {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+  .idp-consent-scopes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .idp-consent-scopes li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+  .idp-consent-scopes li::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 0.55em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--flx-ui-color-primary);
+  }
+  .idp-consent-warning {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--flx-ui-color-warning-subtle, rgba(234, 179, 8, 0.14));
+    color: var(--flx-ui-color-warning-text, inherit);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .idp-consent-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 0;
+    font-size: 13.5px;
+  }
+  .idp-consent-links a {
+    color: var(--flx-ui-color-fg-muted);
+  }
 }

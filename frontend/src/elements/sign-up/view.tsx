@@ -55,7 +55,7 @@ export const signUpView = ({ asked, error, form, label, locale, pending, platfor
           const toAccept = terms();
           return toAccept ? <TermsCheck control={form.get('acceptTerms')} terms={toAccept} labels={label()} /> : null;
         }}
-        <Button type="submit" variant="solid" data-part="submit" disabled={pending()}>
+        <Button type="submit" variant="solid" size="lg" data-part="submit" disabled={pending()}>
           {() => (pending() ? label().pending : label().submit)}
         </Button>
       </Form>

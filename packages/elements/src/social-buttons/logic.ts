@@ -1,4 +1,6 @@
 /** The providers a sign-in page offers, as buttons, and the line between them and the form. */
+import type { ButtonSize } from '@fluixi-ui/button';
+
 export interface SocialButtonsLabels {
   /** `{provider}` is the provider's name. */
   continueWith: string;
@@ -17,6 +19,8 @@ export interface SocialProviderItem {
 
 export interface SocialButtonsLogic {
   labels: () => SocialButtonsLabels;
+  /** Each button's size, as fluixi-ui's Button takes it. */
+  size: () => ButtonSize;
   /** Each provider with its button text and where it leads. */
   items: () => { provider: string; label: string; href: string }[];
 }

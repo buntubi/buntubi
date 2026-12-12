@@ -71,6 +71,7 @@ const socialButtons = () => (
     providers={socialProviders}
     labels={t.social.buttons}
     loginHint={typeof props.email === 'string' ? props.email : ''}
+    size="lg"
   />
 );
 // The platform's terms to accept on this page, when it has some.
@@ -443,6 +444,7 @@ const screens: Record<string, () => Screen> = {
           <div class="idp-actions">
             <Button
               variant="solid"
+              size="lg"
               disabled={busy()}
               onPress={() => {
                 busy.set(true);
@@ -453,7 +455,7 @@ const screens: Record<string, () => Screen> = {
             >
               {t.notes.logoutAction}
             </Button>
-            <Button variant="outline" tone="neutral" onPress={() => go('/account')}>
+            <Button variant="outline" tone="neutral" size="lg" onPress={() => go('/account')}>
               {t.notes.logoutCancel}
             </Button>
           </div>

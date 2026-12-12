@@ -42,10 +42,10 @@ export const consentView = ({ answering, decide, error, label, pending, clientLo
         </p>
         {() => (error() ? <Alert variant="danger" class="idp-alert">{error()}</Alert> : null)}
         <div class="idp-actions">
-          <Button type="button" variant="outline" disabled={pending()} onPress={() => decide(false)}>
+          <Button type="button" variant="outline" size="lg" disabled={pending()} onPress={() => decide(false)}>
             {() => (pending() && answering() === false ? label().pending : label().deny)}
           </Button>
-          <Button type="button" variant="solid" disabled={pending()} onPress={() => decide(true)}>
+          <Button type="button" variant="solid" size="lg" disabled={pending()} onPress={() => decide(true)}>
             {() => (pending() && answering() === true ? label().pending : label().approve)}
           </Button>
         </div>

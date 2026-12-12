@@ -1,7 +1,10 @@
-/* The email confirmation's card: fluixi-ui's Card, laid out here. */
-.account-card { padding: 18px 20px; display: grid; gap: 12px; max-width: 560px; }
-.account-card h2 { margin: 0; font-size: 15px; font-weight: 600; }
+/* Under fluixi-ui's components and skins: layout and spacing here, the controls' look stays the skin's. */
+@layer flx.base {
+  /* The email confirmation's card: fluixi-ui's Card, laid out here. */
+  .account-card { padding: 18px 20px; display: grid; gap: 12px; max-width: 560px; }
+  .account-card h2 { margin: 0; font-size: 15px; font-weight: 600; }
 
-/* The account area's page: the portal's ground and type. */
-html[data-account] body { background: var(--flx-ui-color-bg-subtle); font-family: var(--idp-font); }
-.account-alert { margin: 0; color: var(--idp-bad); }
+  /* The account area's page: the portal's ground and type. */
+  html[data-account] body { background: var(--flx-ui-color-bg-subtle); font-family: var(--idp-font); }
+  .account-alert { margin: 0; color: var(--idp-bad); }
+}

@@ -1,37 +1,40 @@
-/* Layer order first, then fluixi-ui's tokens. Colours come from @idp/theme's --idp-* tokens. */
-@layer flx.reset, flx.base, flx.tokens, flx.components, flx.skin, flx.fx;
+/* fluixi-ui's tokens, which declare its layer order; colours come from @idp/theme's --idp-* tokens.
+   The app's own rules sit in `flx.base`, under the components and the skins, so a skin, the density
+   and the corners reach every control. */
 @import '@fluixi-ui/tokens/tokens.css';
 
-body {
-  margin: 0;
-  background: var(--idp-bg);
-  color: var(--idp-text);
-  font-family: var(--idp-font);
-  -webkit-font-smoothing: antialiased;
-}
+@layer flx.base {
+  body {
+    margin: 0;
+    background: var(--idp-bg);
+    color: var(--idp-text);
+    font-family: var(--idp-font);
+    -webkit-font-smoothing: antialiased;
+  }
 
-.progress {
-  position: fixed;
-  inset: 0 0 auto;
-  height: 2px;
-  z-index: 10;
-  background: var(--idp-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s;
-}
-.progress.active {
-  transform: scaleX(0.7);
-}
-.page-intro {
-  margin: 6px 0 0;
-  max-width: 64ch;
-  color: var(--idp-muted);
-}
-.auth-notice {
-  display: block;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 0 28px;
-  box-sizing: border-box;
+  .progress {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 2px;
+    z-index: 10;
+    background: var(--idp-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .progress.active {
+    transform: scaleX(0.7);
+  }
+  .page-intro {
+    margin: 6px 0 0;
+    max-width: 64ch;
+    color: var(--idp-muted);
+  }
+  .auth-notice {
+    display: block;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 28px;
+    box-sizing: border-box;
+  }
 }

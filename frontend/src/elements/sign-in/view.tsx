@@ -22,12 +22,12 @@ export const signInView = (s: SignInLogic) => (
       )}
     </FormField>
     {() => (s.forgotHref() ? <a class="idp-link" href={s.forgotHref()}>{s.labels().forgot}</a> : null)}
-    <Button type="submit" variant="solid" data-part="submit" disabled={s.pending()}>
+    <Button type="submit" variant="solid" size="lg" data-part="submit" disabled={s.pending()}>
       {() => (s.pending() ? s.labels().pending : s.labels().submit)}
     </Button>
     <Show when={s.canPasskey()}>
       <p class="idp-or">{() => s.labels().or}</p>
-      <Button type="button" variant="outline" tone="neutral" data-part="passkey" disabled={s.passkeyPending()} onPress={s.askPasskey}>
+      <Button type="button" variant="outline" tone="neutral" size="lg" data-part="passkey" disabled={s.passkeyPending()} onPress={s.askPasskey}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M8 11a4 4 0 1 1 3.9-4.9M12 7h9l-2 2 2 2-2 2M3 21v-2a4 4 0 0 1 4-4h3" />
         </svg>
